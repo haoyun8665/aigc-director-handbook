@@ -53,10 +53,13 @@
 .stage-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:12px 0 0}
 .stage-list img{display:block;width:100%;border-radius:7px}.stage-list b,.stage-list small{display:block;margin-top:5px}.stage-list small{color:var(--mut);line-height:1.6}.edit-notes{padding-left:20px}.edit-notes li{margin:8px 0}
 @media(max-width:700px){.stage-list{grid-template-columns:repeat(3,minmax(0,1fr))}.case-hero,.case-view{grid-template-columns:1fr}.clip video{max-height:375px}.case-view video{max-height:310px}}
+
+@media(max-width:650px){.editor .outline{display:none}}
+.topnav a.tab{text-decoration:none}
 </style></head><body><header><div class="wrap bar"><div class="brand"><span class="mark" aria-hidden="true"></span>@AI深度落地-浩云</div><nav class="topnav" aria-label="工作区"><button class="tab" id="navNew" aria-current="true">创作台</button><button class="tab" id="navBook" hidden>本片手册</button></nav></div></header>
 <main id="workspace"><div class="hero"><div class="wrap hero-inner"><div class="hero-copy"><div class="kicker">DIRECTOR’S WORKSPACE</div><h1>AIGC 内容营销导演操作手册</h1><p>为你的品牌和受众，把一份初稿编排成逐镜可复制的制作手册。</p></div><canvas class="optic" aria-hidden="true"></canvas><canvas class="optic optic-light" aria-hidden="true"></canvas>
 <button type="button" class="light-toggle" id="lightToggle" aria-label="暂停镜头光效" title="暂停镜头光效">Ⅱ</button></div></div>
-<div class="wrap editor"><form class="panel inputs" id="form"><div class="panel-head"><span class="glyph" aria-hidden="true">⌑</span><h2>编排新片</h2></div>
+<div class="wrap editor"><form class="panel inputs" id="form"><div class="panel-head"><span class="glyph" aria-hidden="true">⌑</span><h2>填写创作简报</h2></div>
 <div class="brief-pair">
 <div><label for="brand">品牌</label><input class="field" id="brand" maxlength="120" required placeholder="填写品牌名称"></div>
 <div><label for="audience">目标人群</label><input class="field" id="audience" maxlength="400" required placeholder="这支片子拍给谁看？"></div>
@@ -84,7 +87,7 @@
 <div id="customWrap" hidden><label for="customObjective">具体目的</label><input class="field" id="customObjective" maxlength="200" disabled placeholder="你希望这群人看完后记住什么，或做什么？"></div>
 <label for="topic">初步选题</label><input class="field" id="topic" maxlength="300" required placeholder="用一句话写下大概想讲什么，也可以直接粘贴原选题。"><label for="draft">初步脚本</label><textarea class="field" id="draft" required maxlength="24000" placeholder="把已有的脚本直接粘贴到这里。对白保留原句，片长、画幅或结尾有要求也一起贴过来。"></textarea>
 <div class="actions"><button class="primary" id="generate" type="submit">用豆包工作生成 <b aria-hidden="true">↗</b></button><button type="button" class="link" id="buddy" hidden>用本机 Codex 生成</button></div><p class="fine engine" id="engine"></p><p id="status" role="status" class="notice" hidden></p></form>
-<aside class="panel outline"><div class="outline-top"><div class="k2">PRODUCTION MANUAL</div><h2>你会拿到什么</h2></div><div id="outline"></div><a id="sampleJump" class="example-link" href="#example">看制作过程和提示词 ↓</a></aside></div>
+<aside class="panel outline"><div class="outline-top"><div class="k2">PRODUCTION MANUAL</div><h2>你会拿到什么</h2></div><div id="outline"></div><a id="sampleJump" class="example-link" href="#example">看下方的小泰课堂制作教程 ↓</a></aside></div>
 <!--__EXAMPLE__-->
 </main>
 <main class="wrap result" id="result" hidden><div class="run-head"><div><div class="kicker">PRODUCTION MANUAL</div><h1 id="title"></h1><p id="meta"></p></div><div class="actions"><button class="secondary" id="dlMd">导出 Markdown</button><button class="secondary" id="dlHtml">保存可复制网页</button><button class="secondary" id="dlZip" hidden>下载制作工程</button></div></div>
@@ -95,6 +98,7 @@
 'use strict';
 const embedded=/*__BOOK__*/null;
 const $=id=>document.getElementById(id), outline=[['导演总表','品牌简报、导演意图和全片时间表'],['人物与场景','人物、道具和空场景的参考图'],['逐镜制作','每镜的首帧词、视频词和接点'],['配音与字幕','逐句口播、声线和字幕时间码'],['声音与剪辑','动作音、环境轨、剪点和尾帧'],['封面与验收','封面排字、验收清单与返修位置']];
+const publicWorkspace=document.documentElement.hasAttribute('data-public-workspace');
 let book=embedded, section=0, job=null, online=false, busy=false, token='', requestNo=0, projectReady=false,host=false;
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
 function state(message,error=false){const n=$('status');n.hidden=!message;n.textContent=message;n.className='notice'+(error?' error':busy?' busy':'')}
@@ -138,10 +142,15 @@ function lockBrief(locked){
     for(const id of ['brand','audience','topic','draft'])$(id).readOnly=locked;
     $('objective').disabled=locked;syncObjective();
 }
-function handoff(){
+async function handoff(){
     const brief=readBrief();if(!brief)return;
     const {brand,audience,objective}=brief.campaign;
     const message=['请用 AIGC 内容营销导演操作手册（aigc-content-marketing）按以下简报编排本片，交付可逐块复制的 HTML、Markdown 和制作工程。','品牌：'+brand,'目标人群：'+audience,'核心目的：'+objective,'初步选题：'+brief.topic,'初步脚本：\n'+brief.draft].join('\n\n');
+    if(publicWorkspace){
+        const copied=await copy(message,$('generate'));
+        state(copied?'简报已复制。粘贴到已安装本 Skill 的豆包工作对话，即可开始编排。':'手动复制后，请粘贴到已安装本 Skill 的豆包工作对话。');
+        return;
+    }
     modal('在豆包工作中生成','复制这份简报，粘贴到已安装「AIGC 内容营销导演操作手册」的豆包工作对话，打开它返回的手册。',message);
 }
 async function generate(e){e.preventDefault();if(busy)return;if(!online){handoff();return}
@@ -153,6 +162,12 @@ $('outline').replaceChildren();
 for(const [i,[t,d]] of outline.entries()){const row=el('div','step'),text=el('div');text.append(el('strong','',t),el('p','',d));row.append(el('span','idx',String(i+1).padStart(2,'0')),text);$('outline').append(row)}
 async function init(){
     if(embedded)showResult();else showNew();
+    if(publicWorkspace){
+        $('generate').textContent='复制创作简报';
+        $('engine').textContent='将简报粘贴到已安装本 Skill 的豆包工作对话，由它生成你的逐镜手册。';
+        $('form').addEventListener('input',()=>state(''));
+        return;
+    }
     let provider='';
     try{
         if(['localhost','127.0.0.1'].includes(location.hostname)){

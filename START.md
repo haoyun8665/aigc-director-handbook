@@ -4,12 +4,12 @@
 
 ## 在豆包工作中开始
 
-若已安装 `aigc-content-marketing`，先读取实际目录中的 `VERSION`，并检查 `app/example/final.mp4` 和 `app/example/reverse-shot.mp4`。已是当前版本且视频齐全时直接启动。版本低于 2.3.3、缺少版本文件或首次使用时，请先取得[公开版 v2.3.3 完整安装包](https://raw.githubusercontent.com/haoyun8665/aigc-director-handbook/main/aigc-director-handbook.zip)，按包内使用说明完整安装。已有旧版先备份到扫描目录之外。实际读取包内 SKILL.md，核对 app/export.py 和 app/studio.html。直链返回 503 或超时时，自动改用[仓库完整归档](https://codeload.github.com/haoyun8665/aigc-director-handbook/zip/refs/heads/main)，解开后取出根目录的 `aigc-director-handbook.zip`，再按同一流程安装。核对 v2.3.3 安装包的 SHA-256 为 `32aaec616f51fe1fa49ab1143839d07e474f01f5d097657a139f4ed5ac514680`。两个入口均无法读取时，告诉学员点[下载 ZIP](https://raw.githubusercontent.com/haoyun8665/aigc-director-handbook/main/aigc-director-handbook.zip)，把原文件作为附件发回本对话。无法观察到客户端技能列表时，分别说明文件检查和注册状态。
+若已安装 `aigc-content-marketing`，先读取实际目录中的 `VERSION`，并检查 `app/example/final.mp4` 和 `app/example/reverse-shot.mp4`。已是当前或更新版本且视频齐全时直接启动。版本低于 2.4.0、缺少版本文件、缺少案例视频或首次使用时，请先取得[公开版 v2.4.0 完整安装包](https://raw.githubusercontent.com/haoyun8665/aigc-director-handbook/main/aigc-director-handbook.zip)，按包内使用说明完整安装。已有旧版先备份到扫描目录之外。实际读取包内 SKILL.md，核对 app/export.py 和 app/studio.html。直链返回 503 或超时时，自动改用[仓库完整归档](https://codeload.github.com/haoyun8665/aigc-director-handbook/zip/refs/heads/main)，解开后取出根目录的 `aigc-director-handbook.zip`，再按同一流程安装。核对 v2.4.0 安装包的 SHA-256 为 `e60be53d383089e42cd28962e58a30d58ecb145516a8398002a306ec14595333`。两个入口均无法读取时，告诉学员点[下载 ZIP](https://raw.githubusercontent.com/haoyun8665/aigc-director-handbook/main/aigc-director-handbook.zip)，把原文件作为附件发回本对话。无法观察到客户端技能列表时，分别说明文件检查和注册状态。
 
 **已经把 ZIP 添加到对话？复制这句话。**
 
 ```text
-请使用附件里的「AIGC 内容营销导演操作手册」。若已是当前 v2.3.3 版，就直接打开；首次使用或版本较旧时，请备份旧版后完整安装。安装后实际读取 SKILL.md 并检查 app/export.py，再问我品牌、目标人群、核心目的、初步选题和脚本。
+请使用附件里的「AIGC 内容营销导演操作手册」。若已是当前 v2.4.0 版，就直接打开；首次使用或版本较旧时，请备份旧版后完整安装。安装后实际读取 SKILL.md 并检查 app/export.py，再问我品牌、目标人群、核心目的、初步选题和脚本。
 ```
 
 安装成功后，按 Skill 的流程收简报和编排，交付能逐块复制的 HTML、Markdown 和制作工程。下次直接说「用 AIGC 内容营销导演操作手册帮我做这条片」，可以同时贴上初稿。
