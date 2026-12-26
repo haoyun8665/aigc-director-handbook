@@ -8,19 +8,19 @@
 
 写下品牌和目标人群，选好拍摄目的，再贴入选题和初稿。公开工作台可以一键复制简报；在豆包工作里启动后，点「生成导演手册」即可编排本片。
 
-[![导演工作台的创作简报界面，左侧填写五项信息，右侧预览手册的六个章节](docs/workspace.png)](https://haoyun8665.github.io/aigc-director-handbook/)
+[![导演工作台的创作简报界面，左侧填写五项信息，右侧预览手册的六个章节](https://haoyun8665.github.io/aigc-director-handbook/docs/workspace.png)](https://haoyun8665.github.io/aigc-director-handbook/)
 
 ## 按镜头制作
 
 在「逐镜制作」里，同一个镜头的首帧和视频各有一张卡。先按顺序上传参考图，再点「复制正文」取出当前步骤的提示词。卡片底部写明文件名和验收要点，顶部可以保存网页手册或下载制作工程。
 
-![逐镜制作实界面，以阅读灯为演示，展示第一镜的首帧卡、视频卡、复制键和工程导出入口](docs/shot-workspace.png)
+![逐镜制作实界面，以阅读灯为演示，展示第一镜的首帧卡、视频卡、复制键和工程导出入口](https://haoyun8665.github.io/aigc-director-handbook/docs/shot-workspace.png)
 
 ## 在工作台里查素材、看演示
 
 填表区下方就是制作教程。点「人物定妆」或「场景空镜」可以对照图片看提示词；点「终版视频词」可以逐段播放视频。配套字幕、时间线和后期脚本也从这里取用。
 
-[![工作台内的教程导航，可以进入人物、场景、首帧、视频和后期章节](docs/materials-workspace.png)](https://haoyun8665.github.io/aigc-director-handbook/#example)
+[![工作台内的教程导航，可以进入人物、场景、首帧、视频和后期章节](https://haoyun8665.github.io/aigc-director-handbook/docs/materials-workspace.png)](https://haoyun8665.github.io/aigc-director-handbook/#example)
 
 [进入工作台查看素材与教程 →](https://haoyun8665.github.io/aigc-director-handbook/#example)
 
