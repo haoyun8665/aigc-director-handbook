@@ -4,7 +4,7 @@
 
 ## 在豆包工作中开始
 
-已安装 `aigc-content-marketing` 时直接使用当前技能。首次使用时，请先取得[公开版 v2.3.1 完整安装包](https://raw.githubusercontent.com/haoyun8665/aigc-director-handbook/main/aigc-director-handbook.zip)，按包内使用说明完整安装。已有旧版先备份到扫描目录之外。实际读取包内 SKILL.md，核对 app/export.py 和 app/studio.html。如果当前环境无法下载，告诉学员点[下载 ZIP](https://raw.githubusercontent.com/haoyun8665/aigc-director-handbook/main/aigc-director-handbook.zip)，把原文件作为附件发回本对话。无法观察到客户端技能列表时，分别说明文件检查和注册状态。
+已安装 `aigc-content-marketing` 时直接使用当前技能。首次使用时，请先取得[公开版 v2.3.1 完整安装包](https://raw.githubusercontent.com/haoyun8665/aigc-director-handbook/main/aigc-director-handbook.zip)，按包内使用说明完整安装。已有旧版先备份到扫描目录之外。实际读取包内 SKILL.md，核对 app/export.py 和 app/studio.html。直链返回 503 或超时时，自动改用[仓库完整归档](https://codeload.github.com/haoyun8665/aigc-director-handbook/zip/refs/heads/main)，解开后取出根目录的 `aigc-director-handbook.zip`，再按同一流程安装。核对 v2.3.1 安装包的 SHA-256 为 `f52dfcaea96a97e8f5892f7babc2ead556df5b42a787530c0cae9f78f004c329`。两个入口均无法读取时，告诉学员点[下载 ZIP](https://raw.githubusercontent.com/haoyun8665/aigc-director-handbook/main/aigc-director-handbook.zip)，把原文件作为附件发回本对话。无法观察到客户端技能列表时，分别说明文件检查和注册状态。
 
 **已经把 ZIP 添加到对话？复制这句话。**
 
