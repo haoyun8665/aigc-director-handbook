@@ -56,6 +56,28 @@
 
 @media(max-width:650px){.editor .outline{display:none}}
 .topnav a.tab{text-decoration:none}
+
+/* Full production manual, including long prompts and wide source tables. */
+.manual-entrance{margin:26px 0 18px}
+.manual-entrance h3{font-size:22px;margin:0 0 6px}.manual-entrance p{color:var(--mut);margin:.55em 0}
+.manual-jumps{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.manual-jumps a{border:1px solid var(--line);padding:5px 12px;border-radius:18px;text-decoration:none}
+.manual-chapter{border:1px solid var(--line);border-radius:12px;background:var(--paper);margin:9px 0;scroll-margin-top:12px;min-width:0}
+.manual-chapter>summary{padding:15px 20px;cursor:pointer;font-size:15px;font-weight:650}
+.manual-chapter[open]>summary{border-bottom:1px solid var(--line);color:var(--ice)}
+.manual-text{padding:10px clamp(14px,3vw,32px) 24px;line-height:1.85;overflow-wrap:anywhere}
+.manual-text h3,.manual-text h4,.manual-text h5{line-height:1.45;margin:1.4em 0 .6em;font-size:18px}
+.manual-text h4,.manual-text h5{font-size:16px}.manual-text ul,.manual-text ol{padding-inline-start:1.6em}
+.manual-text blockquote{border-left:3px solid #507d89;margin:12px 0;padding:1px 14px;color:#b6c5d8}
+.manual-text hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.table-scroll{overflow:auto;max-width:100%;margin:12px 0}.manual-text table{border-collapse:collapse;width:max-content;min-width:65%;max-width:86rem}
+.manual-text td,.manual-text th{border:1px solid var(--line);text-align:start;padding:6px 10px;max-width:30rem;min-width:3rem}.manual-text th{background:#182437}
+.manual-block{position:relative;padding:12px 14px;background:#090f1b;border:1px solid #34435b;border-radius:9px;margin:14px 0}
+.manual-block button{display:block;margin-left:auto;font-size:12px}.manual-block pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.85 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;color:#e1e9f6;margin:8px 0 0}
+.proof{margin:12px 0 22px}.proof img,.proof video{display:block;width:auto;height:auto;max-width:100%;max-height:340px;object-fit:contain;border-radius:7px;background:#070b12}
+.proof figcaption{font-size:13px;color:var(--mut);margin:5px 0}.case-stills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:650px){.manual-text{padding:6px 13px 16px}.case-stills{grid-template-columns:repeat(2,minmax(0,1fr))}.manual-text td{max-width:15rem}.manual-chapter>summary{padding:13px}.manual-entrance h3{font-size:20px}}
+.node-config{padding:12px 15px;border:1px solid var(--line);border-radius:8px;margin:14px 0}.node-config summary{cursor:pointer;color:var(--ice)}.node-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0 12px}.node-config label{display:block}.node-config input{width:100%}
 </style></head><body><header><div class="wrap bar"><div class="brand"><span class="mark" aria-hidden="true"></span>@AI深度落地-浩云</div><nav class="topnav" aria-label="工作区"><button class="tab" id="navNew" aria-current="true">创作台</button><button class="tab" id="navBook" hidden>本片手册</button></nav></div></header>
 <main id="workspace"><div class="hero"><div class="wrap hero-inner"><div class="hero-copy"><div class="kicker">DIRECTOR’S WORKSPACE</div><h1>AIGC 内容营销导演操作手册</h1><p>为你的品牌和受众，把一份初稿编排成逐镜可复制的制作手册。</p></div><canvas class="optic" aria-hidden="true"></canvas><canvas class="optic optic-light" aria-hidden="true"></canvas>
 <button type="button" class="light-toggle" id="lightToggle" aria-label="暂停镜头光效" title="暂停镜头光效">Ⅱ</button></div></div>
@@ -87,7 +109,7 @@
 <div id="customWrap" hidden><label for="customObjective">具体目的</label><input class="field" id="customObjective" maxlength="200" disabled placeholder="你希望这群人看完后记住什么，或做什么？"></div>
 <label for="topic">初步选题</label><input class="field" id="topic" maxlength="300" required placeholder="用一句话写下大概想讲什么，也可以直接粘贴原选题。"><label for="draft">初步脚本</label><textarea class="field" id="draft" required maxlength="24000" placeholder="把已有的脚本直接粘贴到这里。对白保留原句，片长、画幅或结尾有要求也一起贴过来。"></textarea>
 <div class="actions"><button class="primary" id="generate" type="submit">用豆包工作生成 <b aria-hidden="true">↗</b></button><button type="button" class="link" id="buddy" hidden>用本机 Codex 生成</button></div><p class="fine engine" id="engine"></p><p id="status" role="status" class="notice" hidden></p></form>
-<aside class="panel outline"><div class="outline-top"><div class="k2">PRODUCTION MANUAL</div><h2>你会拿到什么</h2></div><div id="outline"></div><a id="sampleJump" class="example-link" href="#example">看下方的小泰课堂制作教程 ↓</a></aside></div>
+<aside class="panel outline"><div class="outline-top"><div class="k2">PRODUCTION MANUAL</div><h2>你会拿到什么</h2></div><div id="outline"></div><a id="sampleJump" class="example-link" href="#example">查看下方制作教程 ↓</a></aside></div>
 <!--__EXAMPLE__-->
 </main>
 <main class="wrap result" id="result" hidden><div class="run-head"><div><div class="kicker">PRODUCTION MANUAL</div><h1 id="title"></h1><p id="meta"></p></div><div class="actions"><button class="secondary" id="dlMd">导出 Markdown</button><button class="secondary" id="dlHtml">保存可复制网页</button><button class="secondary" id="dlZip" hidden>下载制作工程</button></div></div>
@@ -190,6 +212,42 @@ disk(.86,[[0,'#152e43'],[.46,'#111c33'],[.72,'#29385d'],[.83,'#223b51'],[.90,'#5
 for(let j=0;j<7;j++){const a=j*2*Math.PI/7;ctx.save();ctx.rotate(a);const gradient=ctx.createLinearGradient(0,0,R*.42,-R*.59);gradient.addColorStop(0,'#081224');gradient.addColorStop(.67,j%2?'#1c3147':'#252e50');gradient.addColorStop(1,'#50617b');ctx.fillStyle=gradient;ctx.beginPath();ctx.moveTo(.13*R,-.29*R);ctx.lineTo(.63*R,-.26*R);ctx.arc(0,0,.68*R,-.394,.45);ctx.lineTo(.30*R,.13*R);ctx.closePath();ctx.fill();ctx.strokeStyle='#61768a55';ctx.lineWidth=.75;ctx.stroke();ctx.restore()}
 disk(.32,[[0,'#060a16'],[.6,'#091626'],[.9,'#10292e'],[1,'#193445']]);for(const [r,a1,a2,color,width] of [[.89,3.2,5.25,'#96f4e1',2.2],[.76,3.43,5.0,'#6bdfdc',1.4],[.80,.13,1.86,'#8f8ce8',2.2],[.94,.25,1.63,'#a484dd',1.4],[.345,3.15,4.35,'#9bcdbb',1.1]]){ctx.beginPath();ctx.arc(0,0,r*R,a1,a2);ctx.lineWidth=width;ctx.strokeStyle=color;ctx.shadowColor=color;ctx.shadowBlur=11;ctx.stroke();ctx.shadowBlur=0}
 for(const [x,y,rx,ry,color] of [[-.4,-.49,.32,.05,'#a9f4ec66'],[.32,.48,.26,.045,'#bba4fa66'],[-.19,-.24,.12,.034,'#a3e9f24a']]){ctx.save();ctx.translate(x*R,y*R);ctx.rotate(-.4);ctx.scale(rx*R,ry*R);const g=ctx.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,color);g.addColorStop(1,'#8ffbee00');ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore()}}
+const nodeConfig=document.querySelector('.node-config');
+if(nodeConfig){
+    const fields=Array.from(nodeConfig.querySelectorAll('[data-node-slot]'));
+    const cards=Array.from(document.querySelectorAll('#manual-a .manual-block pre'),pre=>[pre,pre.textContent]);
+    nodeConfig.addEventListener('input',()=>{
+        const values=new Map(),invalid=[];
+        for(const field of fields){
+            const value=field.value.trim();
+            const valid=!value||/^node_[a-zA-Z0-9_-]+$/.test(value);
+            field.setAttribute('aria-invalid',String(!valid));
+            if(value&&valid)values.set(field.dataset.nodeSlot,value);
+            if(!valid)invalid.push(field);
+        }
+        for(const [pre,original] of cards){
+            pre.textContent=original.replace(/填写节点[0-9]{2}/g,key=>values.get(key)||key);
+        }
+        const canvas=$('studentCanvas').value.trim();
+        $('canvasPreview').textContent=canvas&&/^[A-Za-z0-9_-]+$/.test(canvas)?'我的画布地址 · https://jimeng.jianying.com/ai-tool/ai-canvas/'+canvas:'';
+        $('nodeStatus').textContent=invalid.length?'节点 ID 以 node_ 开头，请检查填写内容。':'已填写 '+values.size+' / '+fields.length+' 个节点；未填项保留占位。';
+    });
+}
+function revealManualSection(){
+    const id=location.hash.slice(1);
+    if(!id.startsWith('manual-')&&id!=='shot-lesson')return;
+    const target=document.getElementById(id);
+    const chapter=target?.closest('.manual-chapter');
+    if(!chapter)return;
+    chapter.open=true;
+    requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+}
+window.addEventListener('hashchange',revealManualSection);
+window.addEventListener('load',revealManualSection);
+document.querySelector('.manual-jumps')?.addEventListener('click',event=>{
+    const link=event.target.closest('a');
+    if(link&&link.hash===location.hash)revealManualSection();
+});
 for(const button of document.querySelectorAll('.sample-copy')){
     const source=$(button.dataset.prompt);
     if(source)button.addEventListener('click',()=>copy(source.textContent,button));

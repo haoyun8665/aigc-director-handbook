@@ -72,16 +72,19 @@ class Handler(BaseHTTPRequestHandler):
 
     def example(self, name):
         folder = Path(__file__).parent / "example"
-        if name in {"final.mp4", "reverse-shot.mp4"}:
+        if name in {"final.mp4", "reverse-shot.mp4"} or re.fullmatch(r"clip-0[1-6]\.mp4", name):
             return self.example_video(folder / name)
-        if name == "final.srt":
-            return self.response(200, (folder / name).read_bytes(), "application/x-subrip; charset=utf-8")
-        if not re.fullmatch(r"[a-z]+(?:-[a-z]+)*\.jpg", name):
+        downloads = {
+            "final.srt": "application/x-subrip; charset=utf-8",
+            "handbook.md": "text/markdown; charset=utf-8",
+            "post-production.zip": "application/zip",
+        }
+        media_type = downloads.get(name)
+        if not media_type and re.fullmatch(r"[a-z]+(?:-[a-z0-9]+)*\.jpg", name):
+            media_type = "image/jpeg"
+        if not media_type or not (folder / name).is_file():
             return self.response(404, {})
-        image = folder / name
-        if not image.is_file():
-            return self.response(404, {})
-        self.response(200, image.read_bytes(), "image/jpeg")
+        return self.response(200, (folder / name).read_bytes(), media_type)
 
     def example_video(self, video):
         if not video.is_file():
