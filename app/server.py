@@ -70,13 +70,61 @@ class Handler(BaseHTTPRequestHandler):
         if allowed: self.server.seen=time.monotonic()
         return allowed
 
-    def example(self,name):
+    def example(self, name):
+        folder = Path(__file__).parent / "example"
+        if name in {"final.mp4", "reverse-shot.mp4"}:
+            return self.example_video(folder / name)
+        if name == "final.srt":
+            return self.response(200, (folder / name).read_bytes(), "application/x-subrip; charset=utf-8")
         if not re.fullmatch(r"[a-z]+(?:-[a-z]+)*\.jpg", name):
-            return self.response(404,{})
-        image=Path(__file__).parent/"example"/name
+            return self.response(404, {})
+        image = folder / name
         if not image.is_file():
-            return self.response(404,{})
-        self.response(200,image.read_bytes(),"image/jpeg")
+            return self.response(404, {})
+        self.response(200, image.read_bytes(), "image/jpeg")
+
+    def example_video(self, video):
+        if not video.is_file():
+            return self.response(404, {})
+        size = video.stat().st_size
+        start, end = 0, size - 1
+        requested = self.headers.get("Range")
+        if requested:
+            match = re.fullmatch(r"bytes=([0-9]{0,18})-([0-9]{0,18})", requested)
+            if match and any(match.groups()):
+                left, right = match.groups()
+                if left:
+                    start = int(left)
+                    end = min(end, int(right)) if right else end
+                else:
+                    start = max(0, size - int(right))
+            else:
+                start = size
+            if start > end:
+                self.send_response(416)
+                self.send_header("Content-Range", f"bytes */{size}")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+        self.send_response(206 if requested else 200)
+        self.send_header("Content-Type", "video/mp4")
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Length", str(end - start + 1))
+        if requested:
+            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+        self.end_headers()
+        try:
+            with video.open("rb") as stream:
+                stream.seek(start)
+                remaining = end - start + 1
+                while remaining:
+                    chunk = stream.read(min(remaining, 64 * 1024))
+                    if not chunk:
+                        break
+                    self.wfile.write(chunk)
+                    remaining -= len(chunk)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
 
     def do_GET(self):
         if not self.allowed(): return self.response(403,{"error":"请求来源无效"})

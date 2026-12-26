@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>小泰课堂 · 消保篇制作实录｜AIGC 内容营销导演操作手册</title><link rel="stylesheet" href="./app/example/tutorial.css"></head>
+<body><nav class="site-nav"><strong>AIGC 内容营销导演操作手册</strong><a href="https://github.com/haoyun8665/aigc-director-handbook#第一次用">回 GitHub 安装手册 ↗</a></nav><main id="lesson"><p class="wrap">正在载入小泰课堂制作流程……</p></main>
+<noscript><p>请打开 <a href="./app/example/final.mp4">43.6 秒终版成片</a>，或查看 <a href="https://github.com/haoyun8665/aigc-director-handbook#小泰课堂消保篇制作流程">GitHub 图文流程</a>。</p></noscript>
+<script>
+(async function () {
+  const lesson = document.getElementById('lesson');
+  try {
+    const response = await fetch('./app/example/section.html');
+    if (!response.ok) throw new Error('lesson');
+    const template = document.createElement('template');
+    template.innerHTML = await response.text();
+    for (const item of template.content.querySelectorAll('[href], [src], [poster]')) {
+      for (const key of ['href', 'src', 'poster']) {
+        const value = item.getAttribute(key);
+        if (value && value.startsWith('example/')) item.setAttribute(key, './app/' + value);
+      }
+    }
+    lesson.replaceChildren(template.content);
+    for (const button of lesson.querySelectorAll('.sample-copy')) {
+      button.addEventListener('click', async () => {
+        const source = document.getElementById(button.dataset.prompt);
+        try {
+          await navigator.clipboard.writeText(source.textContent);
+          const label=button.textContent; button.textContent='已复制 ✓'; setTimeout(()=>button.textContent=label,1400);
+        } catch {
+          const details=source.closest('details'); if(details) details.open=true;
+          const range=document.createRange(); range.selectNodeContents(source);
+          const selection=window.getSelection(); selection.removeAllRanges(); selection.addRange(range);
+          button.textContent='正文已选中，可手动复制';
+        }
+      });
+    }
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  } catch {
+    lesson.innerHTML='<p class="wrap">图文暂未载入。<a href="./app/example/final.mp4">播放终版成片</a> · <a href="https://github.com/haoyun8665/aigc-director-handbook">去 GitHub 查看流程</a></p>';
+  }
+})();
+</script></body></html>

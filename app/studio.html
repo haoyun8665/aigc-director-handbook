@@ -41,6 +41,18 @@
 .brief-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center;margin-top:11px}
 .brief-layout p{margin:0 0 10px;color:#c5d1e1;line-height:1.8}.brief-layout img{max-height:265px}
 @media(max-width:650px){.brief-layout{grid-template-columns:1fr;gap:6px}.brief-layout img{max-height:none}}
+
+.case-hero,.case-view{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(210px,.65fr);gap:clamp(18px,4vw,56px);align-items:center}
+.case-hero{padding:clamp(20px,4vw,46px);border:1px solid #33425e;border-radius:16px;background:linear-gradient(125deg,#0e1828,#19243b 68%,#171e29)}
+.case-hero h2{font-size:clamp(28px,4vw,48px);line-height:1.18;letter-spacing:-.04em;margin:10px 0 16px}
+.case-hero p,.case-view p,.edit-notes li{line-height:1.85}
+.case-guide,.case-view p{color:var(--mut)}.case-facts{margin-top:16px;color:var(--ice);font-weight:650}
+.showcase .clip{margin:0;text-align:center;min-width:0}.clip video{background:#080d14;display:block;max-height:445px;height:auto;width:auto;max-width:100%;aspect-ratio:9/16;margin:0 auto;border-radius:9px}
+.clip figcaption{margin-top:6px;font-size:12px;color:var(--mut)}.showcase a{color:var(--ice);text-underline-offset:3px}
+.case-view{margin:18px 0;padding:16px;background:#0b121e;border-radius:10px}.case-view video{max-height:340px}
+.stage-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:12px 0 0}
+.stage-list img{display:block;width:100%;border-radius:7px}.stage-list b,.stage-list small{display:block;margin-top:5px}.stage-list small{color:var(--mut);line-height:1.6}.edit-notes{padding-left:20px}.edit-notes li{margin:8px 0}
+@media(max-width:700px){.stage-list{grid-template-columns:repeat(3,minmax(0,1fr))}.case-hero,.case-view{grid-template-columns:1fr}.clip video{max-height:375px}.case-view video{max-height:310px}}
 </style></head><body><header><div class="wrap bar"><div class="brand"><span class="mark" aria-hidden="true"></span>问实AI GC@浩云</div><nav class="topnav" aria-label="工作区"><button class="tab" id="navNew" aria-current="true">创作台</button><button class="tab" id="navBook" hidden>本片手册</button></nav></div></header>
 <main id="workspace"><div class="hero"><div class="wrap hero-inner"><div class="hero-copy"><div class="kicker">DIRECTOR’S WORKSPACE</div><h1>AIGC 内容营销导演操作手册</h1><p>为你的品牌和受众，把一份初稿编排成逐镜可复制的制作手册。</p></div><canvas class="optic" aria-hidden="true"></canvas><canvas class="optic optic-light" aria-hidden="true"></canvas>
 <button type="button" class="light-toggle" id="lightToggle" aria-label="暂停镜头光效" title="暂停镜头光效">Ⅱ</button></div></div>

@@ -2,12 +2,14 @@
 
 把你的选题和初稿变成一本能照着拍的手册。每个镜头都写清楚该传哪张图、该粘贴哪段提示词、做好后看哪里。
 
+[看《小泰课堂》成片、分镜和可复制提示词 →](https://haoyun8665.github.io/aigc-director-handbook/)
+
 ## 第一次用
 
 **在电脑上打开豆包工作，把下面这段话连同网址一起发过去。** 弹出安装确认时，按提示确认即可。
 
 ```text
-请打开这个仓库，按 START.md 安装并启动「AIGC 内容营销导演操作手册」。已经装好就直接打开工作台，让我填品牌、目标人群、核心目的、选题和初步脚本。
+请打开这个仓库，按 START.md 安装或更新到带「小泰课堂」案例的版本，再启动「AIGC 内容营销导演操作手册」。已经装好就直接打开工作台，让我填品牌、目标人群、核心目的、选题和初步脚本。
 https://github.com/haoyun8665/aigc-director-handbook
 ```
 
@@ -17,8 +19,22 @@ https://github.com/haoyun8665/aigc-director-handbook
 
 如果豆包工作提示下载失败，可以[下载完整安装包](https://raw.githubusercontent.com/haoyun8665/aigc-director-handbook/main/aigc-director-handbook.zip)，把 ZIP 作为附件连同[安装提示](START.md#在豆包工作中开始)发给它。
 
-## 看看手册怎么用
+## 小泰课堂消保篇制作流程
 
-这段虚构的文创产品练习只有八秒。填入初稿后，手册会分别给出道具参考、首帧和动作提示词。打开工作台底部的「看制作过程和提示词」，可以逐步对照和复制。
+讲师拿免费鸡蛋吸引听众，在会场推销床垫。阿姨先问批文，再问合同。下面从这场戏出发，把选题、定妆、首帧、图生视频和最终剪辑串起来。
 
-[![书角书签练习的逐镜制作卡片](app/example/motion-card.jpg)](app/example/motion-card.jpg)
+**[▶ 播放 43.6 秒终版，跟着分镜做](https://haoyun8665.github.io/aigc-director-handbook/)**　[下载整片](app/example/final.mp4?raw=true) · [下载第 3 段原素材的播放版](app/example/reverse-shot.mp4?raw=true) · [下载终版字幕](app/example/final.srt?raw=true)
+
+| ① 引人入场 | ② 掀布卖货 | ③ 追问凭据 | ④ 拨号核实 | ⑤ 门口回望 | ⑥ 旁白收尾 |
+| --- | --- | --- | --- | --- | --- |
+| ![鸡蛋吸引听众](app/example/stage-one.jpg) | ![讲师推销床垫](app/example/stage-two.jpg) | ![阿姨追问](app/example/stage-three.jpg) | ![拨号核实](app/example/stage-four.jpg) | ![门口回望](app/example/stage-five.jpg) | ![收尾定格](app/example/stage-six.jpg) |
+
+1. **把初稿交给豆包工作。** 填品牌、目标人群和拍摄目的。本例选「风险识别」，初稿里保留三句原话——“批文呢？”“在、在总部！”“合同盖谁的章？” [看填写示例](app/example/brief-window.jpg)
+2. **先生人物和座位。** 单独生阿姨的全身定妆图，用它生成面部特写，再生成会场第一排空镜。三张分别锁定穿搭、五官和空间。[看全身](app/example/aunt-sheet.jpg) · [看脸部](app/example/aunt-face.jpg) · [看空镜](app/example/front-row.jpg)
+3. **合成首帧。** 在即梦「图片生成」按全身、脸部、空镜的顺序上传，粘贴首帧提示词。阿姨还坐在红椅上，手刚要抬起，桌边是保温杯。[看实际首帧](app/example/first-frame.jpg)
+4. **生成第 3 段，再逐镜核对。** 上传首帧和阿姨、讲师的定妆参考，复制完整八秒提示词。对照段内 1.6、3.0、5.6、7.4 秒的截图，看阿姨发问、讲师搪塞、阿姨追问、讲师沉默是否接得上。[看四拍截图和完整提示词](https://haoyun8665.github.io/aigc-director-handbook/#shot-lesson)
+5. **合片并验收。** 按终版顺序接六段，保留第 3 段内部的硬切，用含封面的时间线对齐 16 条字幕。最后听清旁白“别让几个鸡蛋，换走你的养老钱。”的尾字，再导出。[看成片和分步操作](https://haoyun8665.github.io/aigc-director-handbook/)
+
+| 第 1.6 秒 · 阿姨发问 | 第 3.0 秒 · 讲师回答 | 第 5.6 秒 · 阿姨追问 | 第 7.4 秒 · 讲师反应 |
+| --- | --- | --- | --- |
+| ![阿姨发问](app/example/shot-a.jpg) | ![讲师回答](app/example/shot-b.jpg) | ![阿姨追问](app/example/shot-c.jpg) | ![讲师反应](app/example/shot-d.jpg) |
