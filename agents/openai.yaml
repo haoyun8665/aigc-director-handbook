@@ -1,0 +1,4 @@
+interface:
+  display_name: "AIGC 内容营销导演操作手册"
+  short_description: "把品牌简报、选题和初稿做成可复制的实操手册，逐段制作短片，配齐字幕、封面和合成工程。"
+  default_prompt: "用 $aigc-content-marketing 把我的品牌简报、初步选题和脚本做成完整导演手册与配套工程。"
